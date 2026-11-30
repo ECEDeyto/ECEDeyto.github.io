@@ -227,6 +227,21 @@
             .hero-logo-float, .hero-logo-3d, .hero-logo-glow { animation: none !important; }
             .hero-logo-3d { transform: rotateX(-8deg) rotateY(-22deg); }
         }
+
+        /* QR codes for the web projects */
+        .qr-row { margin-top: 56px; text-align: center; }
+        .qr-row h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1.5rem; color: var(--gold-soft); }
+        .qr-row > p { margin: 0 auto 26px; max-width: 520px; color: var(--on-dark); opacity: .75; font-size: .95rem; }
+        .qr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 200px)); justify-content: center; align-items: stretch; gap: 20px; }
+        .qr-item { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: start; gap: 10px; padding: 16px 14px 14px; border-radius: 20px; text-decoration: none;
+                   background: linear-gradient(160deg, rgba(212,175,55,.10), rgba(10,10,10,.9)); border: 1px solid var(--edge, rgba(212,175,55,.3));
+                   color: var(--on-dark); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+        .qr-item:hover, .qr-item:focus-visible { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,.45); outline: none; }
+        .qr-item img { display: block; width: 100%; max-width: 160px; aspect-ratio: 1; border-radius: 10px; background: #0a0a0a; border: 1px solid var(--gold); box-sizing: border-box; padding: 2px; }
+        .qr-item strong { font-size: .92rem; line-height: 1.3; align-self: center; }
+        .qr-item small { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+        @media (max-width: 767px) { .qr-grid { grid-template-columns: 1fr; } .qr-item { max-width: 260px; margin: 0 auto; width: 100%; } }
+        @media (prefers-reduced-motion: reduce) { .qr-item { transition: none; } }
     </style>
     <noscript><style>#loader { display: none !important; }</style></noscript>
 
@@ -533,6 +548,26 @@
                     </div>
                 </article>
 
+            </div>
+
+            <!-- QR CODES: scanning one opens that project directly -->
+            <div class="qr-row" id="qr-row">
+                <h3>Scan to open a web project</h3>
+                <p>Point your phone camera at a code to go straight to that project.</p>
+                <div class="qr-grid">
+                    <a class="qr-item" href="Web-Development/Projects/Bento%20Box/index.html" data-qr>
+                        <img alt="QR code for Bento Grid Manhwa Collection" width="160" height="160">
+                        <strong>Bento Grid Manhwa Collection</strong><small>Scan or tap to open</small>
+                    </a>
+                    <a class="qr-item" href="Web-Development/Projects/JSON%20Array/jsonarray.html" data-qr>
+                        <img alt="QR code for JSON Array Manhwa Adaptations" width="160" height="160">
+                        <strong>JSON Array Manhwa Adaptations</strong><small>Scan or tap to open</small>
+                    </a>
+                    <a class="qr-item" href="Web-Development/Projects/API/index.html" data-qr>
+                        <img alt="QR code for API Project" width="160" height="160">
+                        <strong>API Project</strong><small>Scan or tap to open</small>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
@@ -1082,6 +1117,20 @@
                     e.preventDefault();
                     openProject(e.target.getAttribute('data-project'));
                 }
+            });
+        })();
+    </script>
+
+    <script>
+        // QR codes (api.qrserver.com): each encodes the full address of its own project page
+        (function () {
+            document.querySelectorAll('[data-qr]').forEach(function (a) {
+                var full = new URL(a.getAttribute('href'), location.href).href;
+                var img = a.querySelector('img');
+                img.addEventListener('error', function () {          // service unreachable: hide just the picture
+                    img.remove();
+                });
+                img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&ecc=M&margin=0&qzone=2&color=d4af37&bgcolor=0a0a0a&data=' + encodeURIComponent(full);
             });
         })();
     </script>
